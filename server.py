@@ -1,21 +1,22 @@
 # server.py
 import flwr as fl
 from utils import CNN
+from flwr.common import parameters_to_ndarrays
 import torch
 
-# Custom FedAvg strategy that saves the global model after each round
 class SaveModelStrategy(fl.server.strategy.FedAvg):
     def aggregate_fit(self, rnd, results, failures):
-        aggregated_weights, _ = super().aggregate_fit(rnd, results, failures)
+        aggregated_parameters, _ = super().aggregate_fit(rnd, results, failures)
 
-        if aggregated_weights is not None:
+        if aggregated_parameters is not None:
             model = CNN()
-            weights_dict = zip(model.state_dict().keys(), aggregated_weights)
+            aggregated_weights_list = parameters_to_ndarrays(aggregated_parameters)
+            weights_dict = zip(model.state_dict().keys(), aggregated_weights_list)
             model.load_state_dict({k: torch.tensor(v) for k, v in weights_dict})
             torch.save(model.state_dict(), f"global_model_round_{rnd}.pth")
             print(f"✅ Global model saved after round {rnd}")
 
-        return aggregated_weights, {}
+        return aggregated_parameters, {}
 
 if __name__ == "__main__":
     strategy = SaveModelStrategy(

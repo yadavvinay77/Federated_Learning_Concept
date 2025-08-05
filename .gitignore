@@ -1,27 +1,27 @@
-# Byte-compiled / optimized / DLL files
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
+*.so
+*.egg-info/
+.Python
+*.pyo
 
 # Environment
 .env
-.venv/
 venv/
 ENV/
 env/
-*.env
 
-# Data files
-data/
+# Jupyter
+.ipynb_checkpoints/
 
-# Jupyter Notebook Checkpoints
-.ipynb_checkpoints
-
-# PyTorch model files
+# Model files
 *.pth
+*.pt
+global_model_round_*.pth
 
 # Logs
 *.log
 
-# VSCode
-.vscode/
+# Datasets
+data/

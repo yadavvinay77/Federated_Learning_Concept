@@ -11,6 +11,9 @@ Federated_Learning_Concept/
 │
 ├── client.py                # Federated client logic with CNN model training
 ├── server.py                # Federated server setup and aggregation strategy
+├── utils.py                 # CNN model definition
+├── run_all.py               # Script to run server + clients in parallel
+├── evaluate_global_model.py # Script to evaluate the final global model
 ├── requirements.txt         # Python dependencies
 ├── .gitignore               # Ignored files and folders
 ├── README.md                # Project overview and usage instructions
@@ -52,20 +55,29 @@ pip install -r requirements.txt
 
 ---
 
-## 🏃‍♂️ Running the Demo (Simulate 3 Clients)
+## 🏃‍♂️ Running the server and Simulate 3 Clients by
 
-### 1. Start the server:
 ```bash
-python server.py
+python run_all.py
 ```
+This will:
 
-### 2. In separate terminals, start each client:
+-Start the server
+
+-Launch 3 parallel clients
+
+-Save the global model after each round
+
+```
+### Evaluate Final Model:
+
 ```bash
-python client.py 0
-python client.py 1
-python client.py 2
+python evaluate_global_model.py
 ```
-
+### Getting the outcome of trained model 
+```
+🧠 Final accuracy: 0.9862
+```
 Clients will connect to the server, train locally, and update the global model iteratively.
 
 ---
